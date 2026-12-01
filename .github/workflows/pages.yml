@@ -2,7 +2,7 @@ name: Publicar GitHub Pages
 
 on:
   push:
-    branches: [hml]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Baixar código
@@ -39,7 +40,7 @@ jobs:
           VITE_API_URL: ${{ vars.VITE_API_URL }}
           VITE_ENABLE_SCORE_IMPORTS: 'false'
           VITE_BASE_PATH: /cavaquinho-lab/
-          VITE_APP_VERSION: hml-${{ github.sha }}
+          VITE_APP_VERSION: main-${{ github.sha }}
       - name: Preparar fallback de rotas
         run: cp dist/index.html dist/404.html
       - name: Preparar Pages
