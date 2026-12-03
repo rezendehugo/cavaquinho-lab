@@ -65,7 +65,7 @@
     "jose": "^6.2.12",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.45.0",
-    "opensheetmusicdisplay": "^2.1.2",
+    "opensheetmusicdisplay": "^2.3.1",
     "postgres": "^3.4.9",
     "prop-types": "^15.8.1",
     "react": "^19.3.0",
